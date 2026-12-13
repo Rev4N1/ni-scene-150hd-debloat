@@ -76,7 +76,8 @@ enters Allwinner USB flashing mode: no LED at all; unplug to leave it.)
 - Sleep = lamp off, fan keeps running, Wi-Fi switched off by SystemUI (ADB drops while asleep).
 - Shutdown/Reboot menu sometimes appears on wake: the remote's power key-up is lost while asleep,
   so Android sees a very long press (`VERY_LONG_PRESS_POWER_GLOBAL_ACTIONS`). This is framework
-  config; `settings put global power_button_very_long_press` has no effect. Press Back to close.
+  config; `settings put global power_button_very_long_press` has no effect. Press Back to close it:
+  while the menu is open the projector never goes back to sleep.
 - Disabling and then rebooting immediately did not persist the disabled state: wait ~30 s before rebooting.
 
 ## Optional: replace the launcher
