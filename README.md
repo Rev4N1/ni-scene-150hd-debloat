@@ -44,6 +44,11 @@ adb install LTvLauncher-armeabi-v7a-release.apk
 adb shell cmd package set-home-activity com.leanbitlab.ltvL/.MainActivity
 adb shell pm disable-user --user 0 io.android.hxlauncher.tv
 ```
+The stock launcher's "auto setup" tile is lost with it. `auto-keystone/` is a tiny app ("Auto Keystone")
+that shows up in any launcher and opens the projector's automatic keystone screen
+(`com.softwinner.tcorrection/.CheckGsensorActivity`). Get the APK from Releases or build it with
+`auto-keystone/build.sh` (Android SDK build-tools 34 + JDK 17), then `adb install auto-keystone.apk`.
+
 Both launchers use about 75 MB of RAM; the gain is a cleaner home screen, not memory.
 Undo: `adb shell pm enable io.android.hxlauncher.tv` and `adb shell cmd package set-home-activity io.android.hxlauncher.tv/.MainActivity`.
 
