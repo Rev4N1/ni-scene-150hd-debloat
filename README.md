@@ -37,6 +37,9 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
 - Optional tracker blocking for the whole device (Private DNS):
   `adb shell settings put global private_dns_mode hostname` and
   `adb shell settings put global private_dns_specifier dns.adguard-dns.com`.
+- Idle timers: menus sleep after 15 min (`secure sleep_timeout` 900000 caps `system screen_off_timeout`);
+  during playback it sleeps after 4 h without remote input. To save lamp life, use 2 h:
+  `adb shell settings put secure attentive_timeout 7200000`.
 - Turn off ADB over Wi-Fi when done (Settings → Developer options).
 
 ## Findings
