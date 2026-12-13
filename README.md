@@ -36,6 +36,17 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
   config; `settings put global power_button_very_long_press` has no effect. Press Back to close.
 - Disabling and then rebooting immediately did not persist the disabled state: wait ~30 s before rebooting.
 
+## Optional: replace the launcher
+[LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher) (open-source FLauncher fork, `armeabi-v7a` build) works well.
+The vendor starts its own launcher at boot even when another one is the default, so disable it too:
+```sh
+adb install LTvLauncher-armeabi-v7a-release.apk
+adb shell cmd package set-home-activity com.leanbitlab.ltvL/.MainActivity
+adb shell pm disable-user --user 0 io.android.hxlauncher.tv
+```
+Both launchers use about 75 MB of RAM; the gain is a cleaner home screen, not memory.
+Undo: `adb shell pm enable io.android.hxlauncher.tv` and `adb shell cmd package set-home-activity io.android.hxlauncher.tv/.MainActivity`.
+
 ## Scripts
 `debloat.sh <ip>` disables `debloat-list.txt`, `restore.sh <ip>` re-enables it, `speed.sh <ip>` sets
 animations to 0 and precompiles the main apps. Set `ADB=C:/platform-tools/adb.exe` on Windows.
