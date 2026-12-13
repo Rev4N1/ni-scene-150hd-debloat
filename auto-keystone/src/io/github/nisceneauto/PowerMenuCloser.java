@@ -66,10 +66,7 @@ public class PowerMenuCloser extends AccessibilityService {
             menuOpen = false;
             return;
         }
-        int type = event.getEventType();
-        boolean navigation = type == AccessibilityEvent.TYPE_VIEW_FOCUSED
-                || type == AccessibilityEvent.TYPE_VIEW_SELECTED;
-        if (!menuOpen || navigation) {
+        if (!menuOpen) {
             menuOpen = true;
             handler.removeCallbacks(close);
             handler.postDelayed(close, TIMEOUT_MS);
