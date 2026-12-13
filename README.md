@@ -4,12 +4,17 @@ Scripts to debloat and speed up the NI-SCENE-150HD projector over ADB, without r
 Everything is reversible: apps are disabled with `pm disable-user`, never uninstalled.
 
 ## Usage
-1. Put the projector on your network and find its IP (it listens for ADB on port 5555).
+1. Unlock Developer options: gear icon in the stock launcher → More → Settings → Device Preferences →
+   About, then press "Android TV OS build" repeatedly until it says you are a developer. Turn on
+   USB debugging in Device Preferences → Developer options; the projector then accepts ADB over Wi-Fi on
+   port 5555. Find its IP in Settings → Network.
 2. Install [Android platform-tools](https://developer.android.com/tools/releases/platform-tools) and run:
    ```sh
    adb connect <ip>:5555
    ./debloat.sh <ip>      # disable the apps in debloat-list.txt
    ./speed.sh <ip>        # no animations, precompile the launcher and main apps
+   adb uninstall com.google.android.youtube.tv   # optional: factory YouTube (SmartTube replaces it)
+   adb uninstall com.netflix.mediaclient         # optional: factory Netflix
    ```
 3. Wait about 30 seconds before restarting the projector, so the disabled state is saved.
 4. To undo: `./restore.sh <ip>`.
