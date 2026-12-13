@@ -20,7 +20,7 @@ Allwinner H723 (`hermes`), 1 GB RAM, Android 14 userdebug. Reports itself as "Pi
 ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the LAN can control it).
 
 ## Current state (2026-12-13)
-- Everything in `debloat-list.txt` disabled (34 apps + `com.android.nfx`, a hidden factory app with
+- Everything in `debloat-list.txt` disabled (38 apps + `com.android.nfx`, a hidden factory app with
   no icon and QUERY_ALL_PACKAGES). `com.hx.appcleaner` kept enabled. Sleep and wake tested OK.
   MemAvailable after boot ~460 MB (was ~365 MB).
 - Nuvio TV 1.1.1 (armeabi-v7a, from NuvioMedia/NuvioTV) installed and compiled with `speed`.
@@ -41,6 +41,14 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
   during playback it sleeps after 4 h without remote input. To save lamp life, use 2 h:
   `adb shell settings put secure attentive_timeout 7200000`.
 - Turn off ADB over Wi-Fi when done (Settings → Developer options).
+
+## Chrome and WebView
+Chrome 131 is the factory WebView provider, while a newer Google WebView is also installed. Switch before
+disabling Chrome, or apps that show web pages break:
+```sh
+adb shell cmd webviewupdate set-webview-implementation com.google.android.webview
+adb shell pm disable-user --user 0 com.android.chrome
+```
 
 ## Findings
 - **Do not disable `com.hx.appcleaner`.** It is the "running apps" screen (hold Home/Back) and the
