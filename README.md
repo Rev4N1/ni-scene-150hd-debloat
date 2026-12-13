@@ -46,6 +46,8 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
 - Idle timers: menus sleep after 15 min (`secure sleep_timeout` 900000 caps `system screen_off_timeout`);
   during playback it sleeps after 4 h without remote input. To save lamp life, use 2 h:
   `adb shell settings put secure attentive_timeout 7200000`.
+  A factory reset sets both idle timers to "never"; restore 15 min with
+  `adb shell settings put system screen_off_timeout 3600000` and `adb shell settings put secure sleep_timeout 900000`.
 - Turn off ADB over Wi-Fi when done (Settings → Developer options).
 
 ## Chrome and WebView
