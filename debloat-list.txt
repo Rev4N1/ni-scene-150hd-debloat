@@ -44,3 +44,8 @@ com.hx.bluetoothspeaker
 com.hx.projectorlauncher
 com.hx.apkbridge
 com.android.music
+# Android ad services / Privacy Sandbox, app-link verification, dynamic system updates (not running by default)
+com.android.adservices.api
+com.android.sdksandbox
+com.android.statementservice
+com.android.dynsystem

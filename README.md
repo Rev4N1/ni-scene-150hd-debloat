@@ -20,7 +20,7 @@ Allwinner H723 (`hermes`), 1 GB RAM, Android 14 userdebug. Reports itself as "Pi
 ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the LAN can control it).
 
 ## Current state (2026-12-13)
-- Everything in `debloat-list.txt` disabled (38 apps + `com.android.nfx`, a hidden factory app with
+- Everything in `debloat-list.txt` disabled (42 apps + `com.android.nfx`, a hidden factory app with
   no icon and QUERY_ALL_PACKAGES). `com.hx.appcleaner` kept enabled. Sleep and wake tested OK.
   MemAvailable after boot ~460 MB (was ~365 MB).
 - Nuvio TV 1.1.1 (armeabi-v7a, from NuvioMedia/NuvioTV) installed and compiled with `speed`.
