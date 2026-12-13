@@ -1,0 +1,41 @@
+# Projector debloat (NI-SCENE-150HD)
+
+Scripts to debloat and speed up the NI-SCENE-150HD projector over ADB, without root.
+Everything is reversible: apps are disabled with `pm disable-user`, never uninstalled.
+
+## Usage
+1. Put the projector on your network and find its IP (it listens for ADB on port 5555).
+2. Install [Android platform-tools](https://developer.android.com/tools/releases/platform-tools) and run:
+   ```sh
+   adb connect <ip>:5555
+   ./debloat.sh <ip>      # disable the apps in debloat-list.txt
+   ./speed.sh <ip>        # no animations, precompile the launcher and main apps
+   ```
+3. Wait about 30 seconds before restarting the projector, so the disabled state is saved.
+4. To undo: `./restore.sh <ip>`.
+
+`packages-stock.txt` is the package list of the projector as shipped (plus Google apps).
+
+Allwinner H723 (`hermes`), 1 GB RAM, Android 14 userdebug. Reports itself as "Pixel 3".
+ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the LAN can control it).
+
+## Current state (2026-12-13)
+- Everything in `debloat-list.txt` disabled (34 apps + `com.android.nfx`, a hidden factory app with
+  no icon and QUERY_ALL_PACKAGES). `com.hx.appcleaner` kept enabled. Sleep and wake tested OK.
+  MemAvailable after boot ~460 MB (was ~365 MB).
+- Nuvio TV 1.1.1 (armeabi-v7a, from NuvioMedia/NuvioTV) installed and compiled with `speed`.
+- Window/transition/animator animation scales = 0.
+
+## Findings
+- **Do not disable `com.hx.appcleaner`.** It is the "running apps" screen (hold Home/Back) and the
+  main suspect for the freeze on wake: with the full list disabled, waking from sleep left the
+  projector hung (no remote, no Wi-Fi). With everything enabled it wakes fine.
+- Sleep = lamp off, fan keeps running, Wi-Fi switched off by SystemUI (ADB drops while asleep).
+- Shutdown/Reboot menu sometimes appears on wake: the remote's power key-up is lost while asleep,
+  so Android sees a very long press (`VERY_LONG_PRESS_POWER_GLOBAL_ACTIONS`). This is framework
+  config; `settings put global power_button_very_long_press` has no effect. Press Back to close.
+- Disabling and then rebooting immediately did not persist the disabled state: wait ~30 s before rebooting.
+
+## Scripts
+`debloat.sh <ip>` disables `debloat-list.txt`, `restore.sh <ip>` re-enables it, `speed.sh <ip>` sets
+animations to 0 and precompiles the main apps. Set `ADB=C:/platform-tools/adb.exe` on Windows.

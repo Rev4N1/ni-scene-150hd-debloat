@@ -1,0 +1,41 @@
+# Disabled with "pm disable-user --user 0" (reversible). One package per line; # = comment.
+# Factory test / burn-in tools
+com.hx.projectortest
+com.hx.videotest
+com.hx.httpvideotest
+com.hx.httpspeedtest
+com.hx.guardservice
+com.softwinner.agingdragonbox
+com.softwinner.dragonatt
+com.softwinner.dragonbox
+com.softwinner.runin
+com.softwinner.tv.factorymenu
+com.dd.bugreport
+# Vendor updaters, store and background "cleaner" (can install apps silently)
+com.hx.autoupdatenotifier
+com.hx.update
+com.softwinner.update
+io.android.hxstore.tv
+com.chihihx.launcher
+# Unused Android extras
+com.android.bips
+com.android.calculator2
+com.android.dreams.basic
+com.android.wallpapercropper
+com.android.wallpaperbackup
+com.android.bluetoothmidiservice
+com.android.cameraextensions
+com.android.hotspot2.osulogin
+com.android.federatedcompute.services
+com.android.ondevicepersonalization.services
+com.android.health.connect.backuprestore
+com.softwinner.screenshot
+com.softwinner.tvgif
+# Google setup/sync not needed on a projector (GMS itself stays for YouTube)
+com.google.android.syncadapters.calendar
+com.google.android.syncadapters.contacts
+com.google.android.apps.restore
+com.google.android.partnersetup
+com.google.android.onetimeinitializer
+# Hidden factory app posing as a system app (no icon, can list all apps)
+com.android.nfx
