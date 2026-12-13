@@ -1,5 +1,6 @@
 package:/system/system_ext/priv-app/SystemUI/SystemUI.apk=com.android.systemui
 package:/product/overlay/NetworkStackConfigGo.apk=com.google.android.go.networkstack.config
+package:/data/app/~~WRyxVS0f8BbtKKEuex5uHQ==/com.hx.autoupdatenotifier-uRkUMt8jNsWK2YXudlqaXQ==/base.apk=com.hx.autoupdatenotifier
 package:/system/priv-app/ProxyHandler/ProxyHandler.apk=com.android.proxyhandler
 package:/product/app/LatinIME/LatinIME.apk=com.android.inputmethod.latin
 package:/system/priv-app/KeystoneCorrection/KeystoneCorrection.apk=com.softwinner.tcorrection
@@ -19,7 +20,6 @@ package:/system/priv-app/Shell/Shell.apk=com.android.shell
 package:/product/overlay/AwAccentColor/AwAccentColorOverlay.apk=com.softwinner.theme.color
 package:/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk=com.android.providers.userdictionary
 package:/apex/com.android.healthfitness/app/HealthConnectBackupRestore@UP1A.231105.001.A1/HealthConnectBackupRestore.apk=com.android.health.connect.backuprestore
-package:/data/app/~~Pu816BOz5c7mGiXefVKmOw==/com.google.android.gms-qErjcv2JwZ2lsbLgNQTPxQ==/base.apk=com.google.android.gms
 package:/system/system_ext/priv-app/SettingsSetup/SettingsSetup.apk=com.softwinner.settingssetup
 package:/system/app/StressTestGuard/StressTestGuard.apk=com.hx.guardservice
 package:/system/priv-app/BuiltInPrintService/BuiltInPrintService.apk=com.android.bips
@@ -31,6 +31,7 @@ package:/system/priv-app/SettingsProvider/SettingsProvider.apk=com.android.provi
 package:/system/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk=com.google.android.syncadapters.calendar
 package:/system/app/CertInstaller/CertInstaller.apk=com.android.certinstaller
 package:/apex/com.android.adservices/priv-app/AdServicesApk@UP1A.231105.001.A1/AdServicesApk.apk=com.android.adservices.api
+package:/data/app/~~hqCoYA4US2KpP9lwVH0pCA==/com.apowersoft.mirror.tv-V---Q8JrlB6fdp6fRsgRFQ==/base.apk=com.apowersoft.mirror.tv
 package:/product/app/ModuleMetadata/ModuleMetadata.apk=com.android.modulemetadata
 package:/system/priv-app/SoundPicker/SoundPicker.apk=com.android.soundpicker
 package:/system/app/ExtShared/ExtShared.apk=android.ext.shared
@@ -48,10 +49,12 @@ package:/system/app/Reaper/Reaper.apk=com.chihihx.launcher
 package:/product/overlay/SettingsOverlay.apk=com.android.settings.overlay.icons
 package:/system/system_ext/priv-app/StorageManager/StorageManager.apk=com.android.storagemanager
 package:/system/priv-app/SettingsAssist/SettingsAssist.apk=com.softwinner.settingsassist
+package:/system/priv-app/PrebuiltGmsCorePano/PrebuiltGmsCorePano.apk=com.google.android.gms
+package:/data/app/~~_u2Kd_4b7CeQZqSKkQTmPQ==/com.netflix.mediaclient-7EAJJqIDu64AR3XLqg4-Vg==/base.apk=com.netflix.mediaclient
+package:/system/app/WebViewGoogle/WebViewGoogle.apk=com.google.android.webview
 package:/apex/com.android.wifi/app/OsuLogin@UP1A.231105.001.A1/OsuLogin.apk=com.android.hotspot2.osulogin
 package:/system/system_ext/priv-app/AwTvProvision/AwTvProvision.apk=com.softwinner.provision
 package:/product/overlay/ConnectivityConfig.apk=com.android.connectivity.resources.config
-package:/data/app/~~CZGtz6Jjm1Gu9UZwMXRd4Q==/io.android.hxlauncher.tv-k6K61K90B9jHfSwAmZUFow==/base.apk=io.android.hxlauncher.tv
 package:/system/app/PlatinumMediaDLNA/PlatinumMediaDLNA.apk=com.allwinnertech.platinum.media
 package:/system/system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk=com.android.wallpapercropper
 package:/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk=com.android.providers.media
@@ -60,8 +63,10 @@ package:/product/overlay/TetheringConfig.apk=com.android.networkstack.tethering.
 package:/product/overlay/framework-res__auto_generated_rro_product.apk=android.auto_generated_rro_product__
 package:/product/app/PackageOverride/PackageOverride.apk=com.allwinnertech.packageoverride
 package:/product/overlay/WifiConfigGms.apk=com.google.android.wifi.resources.config
+package:/data/app/~~Qp2F7TF8SeMM3Zrc4xZUnQ==/cm.aptoidetv.pt-ZvZDpNLuSCiCIm2etOxmGw==/base.apk=cm.aptoidetv.pt
 package:/product/overlay/CaptivePortalLoginConfig.apk=com.google.android.overlay.modules.captiveportallogin.forframework
 package:/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk=com.android.backupconfirm
+package:/data/app/~~DpkWzHn-GxUQGb3zeyBEqA==/com.google.android.youtube.tv-kSKZLj0HmdSjdIvyGPSVfw==/base.apk=com.google.android.youtube.tv
 package:/system/priv-app/AwTvFactoryMenu/AwTvFactoryMenu.apk=com.softwinner.tv.factorymenu
 package:/product/overlay/AwCamera2Config.apk=com.softwinner.camera2.config
 package:/system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk=com.android.providers.blockednumber
@@ -80,12 +85,13 @@ package:/system/app/DragonAtt/DragonAtt.apk=com.softwinner.dragonatt
 package:/apex/com.android.tethering/priv-app/TetheringNext@UP1A.231105.001.A1/TetheringNext.apk=com.android.networkstack.tethering
 package:/system/priv-app/Update/Update.apk=com.softwinner.update
 package:/system/app/HTMLViewer/HTMLViewer.apk=com.android.htmlviewer
+package:/data/app/~~HkjXXKVibiB9c0G_tPGmyA==/io.android.hxlauncher.tv-08vv1anlBJNenaiSqq-Vew==/base.apk=io.android.hxlauncher.tv
 package:/product/overlay/AwTvFrameworkOverlay.apk=com.android.tv.overlay.framework
+package:/data/app/~~d_CGude8AJOevEmNbvvFyQ==/com.android.nfx-1aWYxkK5lB7Cg9TyqspRrA==/base.apk=com.android.nfx
 package:/system/priv-app/BugReport/BugReport.apk=com.dd.bugreport
 package:/apex/com.android.permission/priv-app/PermissionController@UP1A.231105.001.A1/PermissionController.apk=com.android.permissioncontroller
 package:/product/overlay/NetworkStackConfig.apk=com.google.android.networkstack.config
 package:/system/system_ext/priv-app/TvSettings/TvSettings.apk=com.android.tv.settings
-package:/data/app/~~JBrleRo1jKYFgU6YqWk0QA==/com.google.android.webview-IHkuhNV6rofvLveYWg-Bog==/base.apk=com.google.android.webview
 package:/system/priv-app/VideoInputService/VideoInputService.apk=com.softwinner.vis
 package:/system/priv-app/HttpSpeedTest/HttpSpeedTest.apk=com.hx.httpspeedtest
 package:/system/app/RuninConfig/RuninConfig.apk=com.softwinner.runin.res
@@ -99,7 +105,6 @@ package:/system/app/ImageParser/ImageParser.apk=com.softwinner.imageParser
 package:/system/app/CompanionDeviceManager/CompanionDeviceManager.apk=com.android.companiondevicemanager
 package:/system/app/AppStore/AppStore.apk=io.android.hxstore.tv
 package:/apex/com.android.rkpd/priv-app/rkpdapp@UP1A.231105.001.A1/rkpdapp.apk=com.android.rkpdapp
-package:/data/app/~~b7eoNuewBWz7MKmLbVGAKw==/com.hx.autoupdatenotifier-7ItlJ-ubrvN70jWvBUyLUQ==/base.apk=com.hx.autoupdatenotifier
 package:/system/app/DragonBox/DragonBox.apk=com.softwinner.dragonbox
 package:/system/priv-app/VideoTest/VideoTest.apk=com.hx.videotest
 package:/apex/com.android.devicelock/priv-app/DeviceLockController@UP1A.231105.001.A1/DeviceLockController.apk=com.android.devicelockcontroller
@@ -114,6 +119,7 @@ package:/system/app/AwLiveTv/AwLiveTv.apk=com.softwinner.awlivetv
 package:/apex/com.android.ondevicepersonalization/app/FederatedCompute@UP1A.231105.001.A1/FederatedCompute.apk=com.android.federatedcompute.services
 package:/system/framework/framework-res.apk=android
 package:/system/priv-app/HxProjectorTest/HxProjectorTest.apk=com.hx.projectortest
+package:/data/app/~~e-L0lQhao43pYAH0drPimw==/com.waxrain.airplayer2-GHAFFJXo4atqbjUMpuKlqA==/base.apk=com.waxrain.airplayer2
 package:/system/priv-app/GoogleRestore/GoogleRestore.apk=com.google.android.apps.restore
 package:/system/priv-app/AwManager/AwManager.apk=com.softwinner.awmanager
 package:/apex/com.android.uwb/priv-app/ServiceUwbResources@UP1A.231105.001.A1/ServiceUwbResources.apk=com.android.uwb.resources
@@ -121,12 +127,12 @@ package:/apex/com.android.btservices/app/Bluetooth@UP1A.231105.001.A1/Bluetooth.
 package:/system/system_ext/priv-app/AccessibilityMenu/AccessibilityMenu.apk=com.android.systemui.accessibility.accessibilitymenu
 package:/system/priv-app/NetworkStack/NetworkStack.apk=com.android.networkstack
 package:/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk=com.android.sharedstoragebackup
-package:/data/app/~~75xVgazyp_vzwEJqIiaf-w==/com.android.nfx-GI0jKL9rK0auglpE0HhZOg==/base.apk=com.android.nfx
 package:/system/priv-app/DownloadProviderUi/DownloadProviderUi.apk=com.android.providers.downloads.ui
 package:/system/priv-app/ApkBridge/ApkBridge.apk=com.hx.apkbridge
 package:/system/priv-app/VpnDialogs/VpnDialogs.apk=com.android.vpndialogs
 package:/apex/com.android.wifi/app/WifiDialog@UP1A.231105.001.A1/WifiDialog.apk=com.android.wifi.dialog
 package:/system/priv-app/PackageInstaller/PackageInstaller.apk=com.android.packageinstaller
+package:/data/app/~~frsiPflsq2ysXhH-vfwz3g==/com.android.music-YIljlktwEPWTjv6vrRie0A==/base.apk=com.android.music
 package:/system/priv-app/LocalTransport/LocalTransport.apk=com.android.localtransport
 package:/apex/com.android.virt/app/android.system.virtualmachine.res@UP1A.231105.001.A1/android.system.virtualmachine.res.apk=com.android.virtualmachine.res
 package:/apex/com.android.ondevicepersonalization/app/OnDevicePersonalization@UP1A.231105.001.A1/OnDevicePersonalization.apk=com.android.ondevicepersonalization.services

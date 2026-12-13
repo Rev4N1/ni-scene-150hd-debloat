@@ -14,7 +14,8 @@ Everything is reversible: apps are disabled with `pm disable-user`, never uninst
 3. Wait about 30 seconds before restarting the projector, so the disabled state is saved.
 4. To undo: `./restore.sh <ip>`.
 
-`packages-stock.txt` is the package list of the projector as shipped (plus Google apps).
+`packages-stock.txt` is the package list right after a factory reset (factory preloads include Netflix,
+YouTube, Aptoide TV, AirPlay and Apowersoft receivers).
 
 Allwinner H723 (`hermes`), 1 GB RAM, Android 14 userdebug. Reports itself as "Pixel 3".
 ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the LAN can control it).
@@ -43,12 +44,23 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
 - Turn off ADB over Wi-Fi when done (Settings → Developer options).
 
 ## Chrome and WebView
-Chrome 131 is the factory WebView provider, while a newer Google WebView is also installed. Switch before
-disabling Chrome, or apps that show web pages break:
+Chrome 131 is the factory WebView provider. The factory Google WebView (95) is too old for Android 14; only
+after the Play Store updates it (check `adb shell dumpsys webviewupdate` lists it as "Valid") switch and
+disable Chrome, or apps that show web pages break:
 ```sh
 adb shell cmd webviewupdate set-webview-implementation com.google.android.webview
 adb shell pm disable-user --user 0 com.android.chrome
 ```
+
+## Do NOT disable
+- `com.hx.appcleaner`: the projector hangs when waking from sleep without it.
+- `com.android.sdksandbox`, `com.android.adservices.api`, `com.android.statementservice`, `com.android.dynsystem`:
+  disabling these left the projector stuck on the boot logo; only a factory reset recovered it.
+- `com.android.chrome` while it is the WebView provider (see above).
+
+Factory reset without ADB: unplugged, start powering on, then press and hold the reset pin; the LED goes from red
+to blue, keep holding until a circle with Chinese text appears. (Holding the pin while plugging in instead
+enters Allwinner USB flashing mode: no LED at all; unplug to leave it.)
 
 ## Findings
 - **Do not disable `com.hx.appcleaner`.** It is the "running apps" screen (hold Home/Back) and the
