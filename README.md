@@ -76,8 +76,10 @@ enters Allwinner USB flashing mode: no LED at all; unplug to leave it.)
 - Sleep = lamp off, fan keeps running, Wi-Fi switched off by SystemUI (ADB drops while asleep).
 - Shutdown/Reboot menu sometimes appears on wake: the remote's power key-up is lost while asleep,
   so Android sees a very long press (`VERY_LONG_PRESS_POWER_GLOBAL_ACTIONS`). This is framework
-  config; `settings put global power_button_very_long_press` has no effect. Press Back to close it:
-  while the menu is open the projector never goes back to sleep.
+  config; `settings put global power_button_very_long_press` has no effect. While the menu is open the
+  projector never goes back to sleep: press Back, or let Auto Keystone 1.2 close it after 15 seconds.
+- Opening the power menu makes the firmware switch off every accessibility service
+  (`WindowManager: enableNfxAccessibility false`).
 - Disabling and then rebooting immediately did not persist the disabled state: wait ~30 s before rebooting.
 
 ## Optional: replace the launcher
@@ -92,6 +94,17 @@ The stock launcher's "auto setup" tile is lost with it. `auto-keystone/` is a ti
 that shows up in any launcher and opens the projector's automatic keystone screen
 (`com.softwinner.tcorrection/.CheckGsensorActivity`). Get the APK from Releases or build it with
 `auto-keystone/build.sh` (Android SDK build-tools 34 + JDK 17), then `adb install auto-keystone.apk`.
+
+Since 1.2 the app also closes the Shutdown/Reboot menu when nothing is chosen for 15 seconds (see
+Findings). The firmware switches off all accessibility services whenever that menu opens, so the app
+switches itself back on, which needs one permission granted over ADB:
+```sh
+adb shell pm grant io.github.nisceneauto android.permission.WRITE_SECURE_SETTINGS
+adb shell settings put secure enabled_accessibility_services io.github.nisceneauto/io.github.nisceneauto.PowerMenuCloser
+adb shell settings put secure accessibility_enabled 1
+```
+To turn it off: `adb shell pm revoke io.github.nisceneauto android.permission.WRITE_SECURE_SETTINGS`, then
+switch "Power menu auto-close" off in Settings → Accessibility.
 
 Both launchers use about 75 MB of RAM; the gain is a cleaner home screen, not memory.
 Undo: `adb shell pm enable io.android.hxlauncher.tv` and `adb shell cmd package set-home-activity io.android.hxlauncher.tv/.MainActivity`.
