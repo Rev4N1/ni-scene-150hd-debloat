@@ -26,6 +26,19 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
 - Nuvio TV 1.1.1 (armeabi-v7a, from NuvioMedia/NuvioTV) installed and compiled with `speed`.
 - Window/transition/animator animation scales = 0.
 
+## Privacy ("de-Chinese-ify")
+- After the debloat the projector only talks to Google/Cloudflare; network settings (captive portal, NTP) are stock.
+- Factory OTA server: `http://d.szhxws.com` (`ro.product.otaupdateurl`); its updaters are in `debloat-list.txt`.
+- `com.hx.bluetoothspeaker` and `com.hx.projectorlauncher` run as the system user (all system permissions);
+  `com.android.music` and `com.android.nfx` are factory-installed apps posing as system apps. All disabled.
+- CA store is the stock 135 Android roots, nothing vendor-added.
+- Factory timezone is Africa/Algiers; set yours: `adb shell settings put global auto_time_zone 0` then
+  `adb shell cmd alarm set-timezone Europe/Madrid`.
+- Optional tracker blocking for the whole device (Private DNS):
+  `adb shell settings put global private_dns_mode hostname` and
+  `adb shell settings put global private_dns_specifier dns.adguard-dns.com`.
+- Turn off ADB over Wi-Fi when done (Settings → Developer options).
+
 ## Findings
 - **Do not disable `com.hx.appcleaner`.** It is the "running apps" screen (hold Home/Back) and the
   main suspect for the freeze on wake: with the full list disabled, waking from sleep left the

@@ -39,3 +39,8 @@ com.google.android.partnersetup
 com.google.android.onetimeinitializer
 # Hidden factory app posing as a system app (no icon, can list all apps)
 com.android.nfx
+# Vendor apps running as the system user (full privileges) and a factory "Music" app with internet access
+com.hx.bluetoothspeaker
+com.hx.projectorlauncher
+com.hx.apkbridge
+com.android.music
