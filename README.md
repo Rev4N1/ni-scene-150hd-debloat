@@ -48,6 +48,9 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
   `adb shell settings put secure attentive_timeout 7200000`.
   A factory reset sets both idle timers to "never"; restore 15 min with
   `adb shell settings put system screen_off_timeout 3600000` and `adb shell settings put secure sleep_timeout 900000`.
+- Turn off the screensaver. It is on by default and points to `com.android.dreams.basic`, which the list
+  disables, so after 15 min idle the projector shows a black screen with the lamp on all night instead of sleeping:
+  `adb shell settings put secure screensaver_enabled 0` and `adb shell settings put secure screensaver_activate_on_sleep 0`.
 - Turn off ADB over Wi-Fi when done (Settings → Developer options).
 
 ## Chrome and WebView
