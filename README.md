@@ -49,7 +49,7 @@ ADB over Wi-Fi is open on port 5555 with no authorization prompt (anyone on the 
   A factory reset sets both idle timers to "never"; restore 15 min with
   `adb shell settings put system screen_off_timeout 3600000` and `adb shell settings put secure sleep_timeout 900000`.
 - Turn off the screensaver. It is on by default and points to `com.android.dreams.basic`, which the list
-  disables, so after 15 min idle the projector shows a black screen with the lamp on all night instead of sleeping:
+  disables:
   `adb shell settings put secure screensaver_enabled 0` and `adb shell settings put secure screensaver_activate_on_sleep 0`.
 - Turn off ADB over Wi-Fi when done (Settings → Developer options).
 
@@ -77,10 +77,14 @@ enters Allwinner USB flashing mode: no LED at all; unplug to leave it.)
   main suspect for the freeze on wake: with the full list disabled, waking from sleep left the
   projector hung (no remote, no Wi-Fi). With everything enabled it wakes fine.
 - Sleep = lamp off, fan keeps running, Wi-Fi switched off by SystemUI (ADB drops while asleep).
+- Idle timeouts don't turn the lamp fully off. An explicit sleep request (remote key, power menu, an app)
+  sets the board's memory mode to `standby` (`PowerManagerService.goToSleepInternal` →
+  `ITvServer.setEnv("MEM_MODE", "standby")`); Android's idle and playback timeouts skip that, so the picture
+  goes black but the light source stays dimly on until you press something. Auto Keystone 1.3 fixes it.
 - Shutdown/Reboot menu sometimes appears on wake: the remote's power key-up is lost while asleep,
   so Android sees a very long press (`VERY_LONG_PRESS_POWER_GLOBAL_ACTIONS`). This is framework
   config; `settings put global power_button_very_long_press` has no effect. While the menu is open the
-  projector never goes back to sleep: press Back, or let Auto Keystone 1.2 close it after 15 seconds.
+  projector never goes back to sleep: press Back, or let Auto Keystone close it after 15 seconds.
 - Opening the power menu makes the firmware switch off every accessibility service
   (`WindowManager: enableNfxAccessibility false`).
 - Disabling and then rebooting immediately did not persist the disabled state: wait ~30 s before rebooting.
@@ -99,7 +103,10 @@ that shows up in any launcher and opens the projector's automatic keystone scree
 `auto-keystone/build.sh` (Android SDK build-tools 34 + JDK 17), then `adb install auto-keystone.apk`.
 
 Since 1.2 the app also closes the Shutdown/Reboot menu when nothing is chosen for 15 seconds (see
-Findings). The firmware switches off all accessibility services whenever that menu opens, so the app
+Findings). Since 1.3 it makes idle sleeps turn the lamp fully off: when the "still watching?" warning has
+been up for 27 seconds with no key pressed, it requests sleep itself, before the system's timeout does;
+any other sleep that happens on its own is followed by the same request. It watches key presses only to
+cancel that, and passes them all through. The firmware switches off all accessibility services whenever that menu opens, so the app
 switches itself back on, which needs one permission granted over ADB:
 ```sh
 adb shell pm grant io.github.nisceneauto android.permission.WRITE_SECURE_SETTINGS

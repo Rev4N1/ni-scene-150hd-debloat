@@ -13,6 +13,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
@@ -29,14 +30,34 @@ import android.view.accessibility.AccessibilityWindowInfo;
  * It also turns idle sleeps into full standby. The firmware switches the light source fully off
  * only when sleep is requested explicitly (remote key, power menu, an app): that path sets the
  * board's memory mode to "standby". Android's idle and playback timeouts skip it, so the lamp
- * stays dimly on all night. When the screen goes off, this service asks for sleep explicitly.
+ * stays dimly on all night. During playback the "still watching?" warning appears 30 s before
+ * the timeout; if it is still up after 27 s, this service asks for sleep explicitly, before the
+ * system's own timeout does. Other idle sleeps (menus) show no warning, so when the screen goes
+ * off on its own the service asks for sleep explicitly right after.
  */
 public class PowerMenuCloser extends AccessibilityService {
     static final String TAG = "PowerMenuCloser";
     static final long TIMEOUT_MS = 15_000;
+    /** The framework shows the warning 30 s before the playback timeout; sleep a little earlier. */
+    static final long WARNING_SLEEP_MS = 27_000;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean menuOpen;
+    private boolean warningOpen;
+
+    private final Runnable sleepFromWarning = new Runnable() {
+        @Override
+        public void run() {
+            if (!warningOpen) return;
+            warningOpen = false;
+            Log.i(TAG, "No input during the inactivity warning, requesting full standby");
+            requestStandby();
+        }
+    };
+
+    private void requestStandby() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+    }
 
     private final Runnable close = new Runnable() {
         @Override
@@ -53,9 +74,10 @@ public class PowerMenuCloser extends AccessibilityService {
     private final BroadcastReceiver screenOff = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
+            handler.removeCallbacks(sleepFromWarning);
+            warningOpen = false;
             Log.i(TAG, "Screen off, requesting full standby");
-            performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+            requestStandby();
         }
     };
 
@@ -83,6 +105,13 @@ public class PowerMenuCloser extends AccessibilityService {
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
+        if (isSleepWarning(event)) {
+            Log.i(TAG, "Inactivity warning shown, standby in " + WARNING_SLEEP_MS / 1000 + " s unless a key is pressed");
+            warningOpen = true;
+            handler.removeCallbacks(sleepFromWarning);
+            handler.postDelayed(sleepFromWarning, WARNING_SLEEP_MS);
+        }
+
         boolean open = isPowerMenuOpen();
         if (!open) {
             if (menuOpen) handler.removeCallbacks(close);
@@ -100,6 +129,7 @@ public class PowerMenuCloser extends AccessibilityService {
     public boolean onUnbind(Intent intent) {
         Log.i(TAG, "Switched off, re-enabling in 15 s");
         handler.removeCallbacks(close);
+        handler.removeCallbacks(sleepFromWarning);
         unregisterScreenOff();
         scheduleRearm(this);
         return super.onUnbind(intent);
@@ -133,6 +163,45 @@ public class PowerMenuCloser extends AccessibilityService {
             Log.w(TAG, "Could not read windows", e);
         }
         return false;
+    }
+
+    /** Any key press dismisses the warning and restarts the system's timer, so drop ours. */
+    @Override
+    protected boolean onKeyEvent(KeyEvent event) {
+        if (warningOpen) {
+            Log.i(TAG, "Key pressed during the inactivity warning, staying on");
+            warningOpen = false;
+            handler.removeCallbacks(sleepFromWarning);
+        }
+        return false;
+    }
+
+    /**
+     * The "still watching?" warning is not listed among the windows; it only shows up as a window
+     * state event from SystemUI carrying its title and message.
+     */
+    private boolean isSleepWarning(AccessibilityEvent event) {
+        if (event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return false;
+        if (!"com.android.systemui".contentEquals(String.valueOf(event.getPackageName()))) return false;
+        String text = event.getText().toString();
+        for (String label : warningLabels()) if (text.contains(label)) return true;
+        return false;
+    }
+
+    private String[] warningLabels;
+
+    private String[] warningLabels() {
+        if (warningLabels != null) return warningLabels;
+        java.util.List<String> labels = new java.util.ArrayList<>();
+        try {
+            Resources r = getPackageManager().getResourcesForApplication("com.android.systemui");
+            int id = r.getIdentifier("inattentive_sleep_warning_message", "string", "com.android.systemui");
+            if (id != 0) labels.add(r.getString(id));
+        } catch (Exception e) {
+            Log.w(TAG, "Could not read SystemUI strings", e);
+        }
+        if (labels.isEmpty()) labels.add("The device will soon turn off");
+        return warningLabels = labels.toArray(new String[0]);
     }
 
     private static String[] powerLabels() {
