@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">Auto Keystone</string>
     <string name="closer_name">Power menu auto-close</string>
-    <string name="closer_desc">Closes the Shutdown/Reboot menu if nothing is selected for 15 seconds, so the projector can go back to sleep.</string>
+    <string name="closer_desc">Closes the Shutdown/Reboot menu if nothing is selected for 15 seconds, and makes idle sleeps turn the lamp fully off.</string>
 </resources>

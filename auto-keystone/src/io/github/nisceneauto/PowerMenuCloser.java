@@ -3,8 +3,11 @@ package io.github.nisceneauto;
 import android.accessibilityservice.AccessibilityService;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
 import android.content.res.Resources;
 import android.os.Handler;
 import android.os.Looper;
@@ -22,6 +25,11 @@ import android.view.accessibility.AccessibilityWindowInfo;
  * accessibility service when the menu opens, so this service is usually unbound at that moment:
  * it then sets an alarm that switches it back on 15 s later (see {@link Rearm}) and closes the
  * menu as soon as it is connected again.
+ *
+ * It also turns idle sleeps into full standby. The firmware switches the light source fully off
+ * only when sleep is requested explicitly (remote key, power menu, an app): that path sets the
+ * board's memory mode to "standby". Android's idle and playback timeouts skip it, so the lamp
+ * stays dimly on all night. When the screen goes off, this service asks for sleep explicitly.
  */
 public class PowerMenuCloser extends AccessibilityService {
     static final String TAG = "PowerMenuCloser";
@@ -40,9 +48,24 @@ public class PowerMenuCloser extends AccessibilityService {
         }
     };
 
+    private boolean screenOffRegistered;
+
+    private final BroadcastReceiver screenOff = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
+            Log.i(TAG, "Screen off, requesting full standby");
+            performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+        }
+    };
+
     @Override
     protected void onServiceConnected() {
         Log.i(TAG, "Connected");
+        if (!screenOffRegistered) {
+            registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+            screenOffRegistered = true;
+        }
         // The window list is not ready the instant the service connects.
         for (long delay : new long[] {300, 1000, 2500}) handler.postDelayed(closeIfOpen, delay);
     }
@@ -77,6 +100,7 @@ public class PowerMenuCloser extends AccessibilityService {
     public boolean onUnbind(Intent intent) {
         Log.i(TAG, "Switched off, re-enabling in 15 s");
         handler.removeCallbacks(close);
+        unregisterScreenOff();
         scheduleRearm(this);
         return super.onUnbind(intent);
     }
@@ -121,6 +145,18 @@ public class PowerMenuCloser extends AccessibilityService {
         }
         if (labels.isEmpty()) { labels.add("Power off"); labels.add("Restart"); }
         return labels.toArray(new String[0]);
+    }
+
+    private void unregisterScreenOff() {
+        if (!screenOffRegistered) return;
+        try { unregisterReceiver(screenOff); } catch (IllegalArgumentException ignored) { }
+        screenOffRegistered = false;
+    }
+
+    @Override
+    public void onDestroy() {
+        unregisterScreenOff();
+        super.onDestroy();
     }
 
     @Override
